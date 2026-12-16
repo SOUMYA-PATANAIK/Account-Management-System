@@ -35,7 +35,8 @@ def send_transaction_otp(receiver_email: str, otp: str):
 
     with smtplib.SMTP(
         os.getenv("SMTP_HOST", "smtp.gmail.com"),
-        int(os.getenv("SMTP_PORT", "587"))
+        int(os.getenv("SMTP_PORT", "587")),
+        timeout=20
     ) as server:
         server.starttls()
         server.login(smtp_email, smtp_password)
